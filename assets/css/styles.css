@@ -597,6 +597,7 @@ li {
 
 .card {
   background: #ffffff;
+  color: var(--color-text);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: 1.65rem;
@@ -717,8 +718,17 @@ li {
 }
 
 .photo-band .card {
-  background: rgba(255, 255, 255, 0.97);
+  background: rgba(255, 255, 255, 0.98);
+  color: var(--color-text);
   border-color: transparent;
+}
+
+.photo-band .card h3 {
+  color: var(--color-heading);
+}
+
+.photo-band .card p {
+  color: var(--color-text);
 }
 
 /* Field Photo Gallery */
