@@ -37,6 +37,7 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: clip;
 }
 
 body {
@@ -46,6 +47,7 @@ body {
   background-color: var(--color-bg);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 img {
@@ -772,11 +774,11 @@ li {
 .form-group input,
 .form-group textarea {
   width: 100%;
-  padding: 0.72rem 0.9rem;
+  padding: 0.75rem 0.9rem;
   border: 1px solid #cbd5e1;
   border-radius: var(--radius-sm);
   font-family: inherit;
-  font-size: 0.96rem;
+  font-size: 1rem;
   color: var(--color-heading);
   background: #f8fafc;
   transition: border-color var(--transition), background-color var(--transition);
@@ -955,9 +957,12 @@ li {
 @media (max-width: 1024px) {
   .hero-inner,
   .split-block,
-  .contact-grid,
-  .footer-grid {
+  .contact-grid {
     grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .grid-4 {
@@ -969,23 +974,27 @@ li {
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .nav-toggle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .main-nav {
     display: none;
     position: absolute;
-    top: 76px;
+    top: 100%;
     left: 0;
     right: 0;
+    max-height: calc(100vh - 76px);
+    overflow-y: auto;
     background: #ffffff;
     border-bottom: 1px solid var(--color-border);
     box-shadow: var(--shadow-md);
-    padding: 1rem 1.25rem 1.35rem;
+    padding: 0.85rem 1.25rem 1.35rem;
     flex-direction: column;
     align-items: stretch;
   }
@@ -1001,32 +1010,173 @@ li {
   }
 
   .nav-link {
-    padding: 0.65rem 0.75rem;
+    padding: 0.72rem 0.85rem;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
   }
 
   .nav-cta {
-    margin: 0.6rem 0 0;
+    margin: 0.65rem 0 0;
     width: 100%;
+    min-height: 46px;
   }
 }
 
 @media (max-width: 640px) {
+  .container,
+  .narrow-container {
+    padding: 0 1rem;
+  }
+
+  .header-inner {
+    min-height: 66px;
+    gap: 0.65rem;
+  }
+
+  .brand-link {
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  .brand-link img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .brand-acronym {
+    font-size: 1.05rem;
+  }
+
+  .brand-sub {
+    font-size: 0.68rem;
+    max-width: 170px;
+  }
+
+  .main-nav {
+    max-height: calc(100vh - 66px);
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 2.25rem 0;
+  }
+
+  .hero-inner {
+    gap: 1.35rem;
+  }
+
+  .hero-card {
+    padding: 1.4rem 1.2rem;
+    border-radius: var(--radius-md);
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .hero-highlight-box {
+    padding: 1.3rem 1.15rem;
+  }
+
+  .page-banner {
+    padding: 2.5rem 0 2.25rem;
+  }
+
+  .page-banner p {
+    font-size: 0.96rem;
+  }
+
   .grid-2,
   .grid-3,
   .grid-4,
   .form-row,
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .section,
+  .photo-band {
+    padding: 2.75rem 0;
+  }
+
+  .section-header {
+    margin-bottom: 1.75rem;
+  }
+
+  .card,
+  .legal-card,
+  .form-card,
+  .contact-dark-card,
+  .testimonial-card {
+    padding: 1.25rem;
+  }
+
+  .card-media {
+    height: 180px;
+  }
+
+  .cert-card img {
+    max-height: 380px;
+  }
+
+  /* Stack table label/value cleanly on phones */
+  .info-table,
+  .info-table tbody,
+  .info-table tr,
+  .info-table th,
+  .info-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .info-table th {
+    padding: 0.65rem 0.9rem 0.2rem;
+    border-bottom: none;
+    font-size: 0.84rem;
+  }
+
+  .info-table td {
+    padding: 0.2rem 0.9rem 0.75rem;
+    overflow-wrap: anywhere;
+  }
+
+  .legal-card,
+  .contact-dark-card {
+    overflow-wrap: anywhere;
+  }
+
+  .site-footer {
+    padding: 2.75rem 0 1.5rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+  }
+
+  .scroll-top-btn {
+    right: 0.9rem;
+    bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px));
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 380px) {
   .hero-stats {
     grid-template-columns: 1fr;
   }
 
-  .section {
-    padding: 3.25rem 0;
-  }
-
-  .hero-card,
-  .legal-card,
-  .form-card,
-  .contact-dark-card {
-    padding: 1.5rem;
+  .brand-sub {
+    display: none;
   }
 }

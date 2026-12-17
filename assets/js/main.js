@@ -35,10 +35,32 @@ document.addEventListener("DOMContentLoaded", () => {
   // Mobile navigation toggle
   const navToggle = document.querySelector(".nav-toggle");
   const mainNav = document.querySelector(".main-nav");
+  const siteHeader = document.querySelector(".site-header");
   if (navToggle && mainNav) {
+    const closeNav = () => {
+      mainNav.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.textContent = "☰";
+    };
+
     navToggle.addEventListener("click", () => {
       const expanded = mainNav.classList.toggle("open");
       navToggle.setAttribute("aria-expanded", String(expanded));
+      navToggle.textContent = expanded ? "✕" : "☰";
+    });
+
+    mainNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeNav);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (siteHeader && !siteHeader.contains(e.target)) {
+        closeNav();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeNav();
     });
   }
 
