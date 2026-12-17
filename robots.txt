@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jhamanas.github.io/deepngo/sitemap.xml
