@@ -74,8 +74,12 @@ document.addEventListener("DOMContentLoaded", () => {
       lightboxImg.src = img.getAttribute("src");
       lightboxImg.alt = img.getAttribute("alt") || "Image preview";
       if (lightboxCaption) {
+        const isHi = document.documentElement.lang === "hi";
         lightboxCaption.textContent =
-          trigger.getAttribute("data-caption") || img.getAttribute("alt") || "";
+          (isHi && trigger.getAttribute("data-caption-hi")) ||
+          trigger.getAttribute("data-caption") ||
+          img.getAttribute("alt") ||
+          "";
       }
       lightbox.classList.add("open");
       if (lightboxClose) lightboxClose.focus();
@@ -113,13 +117,19 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Bilingual EN / हिन्दी toggle
+  // Full Bilingual EN / हिन्दी Translator (text, placeholders, aria-labels)
   const langToggleBtn = document.getElementById("lang-toggle-btn");
   const applyLanguage = (lang) => {
     const isHi = lang === "hi";
     document.documentElement.lang = isHi ? "hi" : "en-US";
     document.querySelectorAll("[data-en][data-hi]").forEach((el) => {
       el.textContent = el.getAttribute(isHi ? "data-hi" : "data-en");
+    });
+    document.querySelectorAll("[data-placeholder-en][data-placeholder-hi]").forEach((el) => {
+      el.setAttribute(
+        "placeholder",
+        el.getAttribute(isHi ? "data-placeholder-hi" : "data-placeholder-en")
+      );
     });
     if (langToggleBtn) {
       langToggleBtn.textContent = isHi ? "EN" : "हिन्दी";
@@ -148,6 +158,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (contactForm && formStatus) {
     contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const isHi = document.documentElement.lang === "hi";
       const firstName = contactForm.firstName.value.trim();
       const lastName = contactForm.lastName.value.trim();
       const email = contactForm.email.value.trim();
@@ -155,7 +166,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (!firstName || !email || !message) {
         formStatus.className = "form-status error";
-        formStatus.textContent = "Please complete all required fields.";
+        formStatus.textContent = isHi
+          ? "कृपया सभी आवश्यक फ़ील्ड भरें।"
+          : "Please complete all required fields.";
         return;
       }
 
@@ -176,7 +189,9 @@ document.addEventListener("DOMContentLoaded", () => {
           });
           if (resp.ok) {
             formStatus.className = "form-status success";
-            formStatus.textContent = `Thank you, ${firstName}. Your enquiry has been sent to DEEP.`;
+            formStatus.textContent = isHi
+              ? `धन्यवाद, ${firstName}। आपका संदेश DEEP को भेज दिया गया है।`
+              : `Thank you, ${firstName}. Your enquiry has been sent to DEEP.`;
             contactForm.reset();
             return;
           }
@@ -195,10 +210,13 @@ document.addEventListener("DOMContentLoaded", () => {
         `Hello DEEP, my name is ${firstName} ${lastName} (${email}). ${message}`.trim()
       );
       formStatus.className = "form-status success";
-      formStatus.innerHTML =
-        `Thank you, <strong>${firstName}</strong>. Send directly via ` +
-        `<a href="https://wa.me/919431427533?text=${waText}" target="_blank" rel="noopener noreferrer">WhatsApp</a> ` +
-        `or <a href="mailto:deepngo@gmail.com?subject=${subject}&body=${body}">Email (deepngo@gmail.com)</a>.`;
+      formStatus.innerHTML = isHi
+        ? `धन्यवाद, <strong>${firstName}</strong>। सीधे भेजने के लिए चुनें: ` +
+          `<a href="https://wa.me/919431427533?text=${waText}" target="_blank" rel="noopener noreferrer">WhatsApp</a> ` +
+          `या <a href="mailto:deepngo@gmail.com?subject=${subject}&body=${body}">ईमेल (deepngo@gmail.com)</a>।`
+        : `Thank you, <strong>${firstName}</strong>. Send directly via ` +
+          `<a href="https://wa.me/919431427533?text=${waText}" target="_blank" rel="noopener noreferrer">WhatsApp</a> ` +
+          `or <a href="mailto:deepngo@gmail.com?subject=${subject}&body=${body}">Email (deepngo@gmail.com)</a>.`;
     });
   }
 });
